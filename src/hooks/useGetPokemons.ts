@@ -64,6 +64,7 @@ export const GET_POKEMONS = gql`
   }
 `;
 
+// all calls to this were made with a id of type string but the query only worked when changing the provided String! to Int. "variable 'id' is declared as 'String!', but used where 'Int' is expected"
 export const GET_POKEMON_DETAILS = gql`
   query GetPokemonDetails($id: Int) {
     pokemon(where: { id: { _eq: $id } }) {

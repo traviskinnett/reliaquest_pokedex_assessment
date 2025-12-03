@@ -18,7 +18,7 @@ export const ViewPokemonDetailModal = ({ open, onClose, pokemonId }: PokemonDeta
 
   useEffect(() => {
     if (!loading && error !== undefined) {
-      message.error('An error occurred listing pokemon'); // user friendly error messages, devs can console log to see real error
+      message.error('An error occurred listing pokemon details'); // user friendly error messages, devs can console log to see real error
     }
   }, [data, error, loading]);
 
