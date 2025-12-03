@@ -1,10 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ConfigProvider, Empty, Input, message, Spin, Table, Tag } from 'antd';
 import { ColumnsType } from 'antd/es/table';
-
 import { Pokemon, useGetPokemons } from 'src/hooks/useGetPokemons';
 import { tss } from '../tss';
-
 import { SearchOutlined } from '@ant-design/icons';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ViewPokemonDetailModal } from './ViewPokemonDetailModal';

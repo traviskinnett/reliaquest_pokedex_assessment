@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Layout, Menu } from 'antd';
 import type { MenuProps } from 'antd';
 import { HomeFilled, UnorderedListOutlined } from '@ant-design/icons';
@@ -19,11 +19,6 @@ export const LayoutWrapper = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  useEffect(() => {
-    const content = document.querySelector('.ant-layout-content');
-    content?.scrollTo(0, 0);
-  }, [location.pathname]);
-
   return (
     <Layout className={classes.rootLayout}>
       <Sider collapsible collapsed={collapsed} onCollapse={(value) => setCollapsed(value)}>
@@ -32,7 +27,11 @@ export const LayoutWrapper = () => {
           mode="inline"
           items={menuItems}
           selectedKeys={[location.pathname]}
-          onClick={(e) => navigate(e.key)}
+          onClick={(e) => {
+            navigate(e.key);
+            const content = document.querySelector('.ant-layout-content'); // resetting the scroll position since scrolling through instructions then navigating to list maintained scroll position.
+            content?.scrollTo(0, 0);
+          }}
         />
       </Sider>
       <Content>
