@@ -18,7 +18,7 @@ export const PokemonListPage = () => {
 
   useEffect(() => {
     if (!loading && error !== undefined) {
-      message.error('An error occurred fetching pokemon details'); // user friendly error messages, devs can console log to see real error
+      message.error('An error occurred fetching pokémon details'); // user friendly error messages, devs can console log to see real error
     }
   }, [error, loading]);
 
@@ -89,7 +89,7 @@ export const PokemonListPage = () => {
       {loading && (
         <div className={classes.loadingScreen}>
           <Spin size="large" />
-          <div>Fetching pokemon from Pokedex...</div>
+          <div>Fetching pokémon from Pokédex...</div>
         </div>
       )}
       {!loading && data ? (
@@ -104,7 +104,7 @@ export const PokemonListPage = () => {
               className={classes.searchbar}
               size="large"
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Pokemon"
+              placeholder="Search Pokémon"
               allowClear
             />
           </div>
@@ -114,7 +114,7 @@ export const PokemonListPage = () => {
             size="small"
             columns={columns}
             rowKey={(pokemon) => pokemon.id}
-            locale={{ emptyText: <Empty description="No Pokemon found" /> }}
+            locale={{ emptyText: <Empty description="No Pokémon found" /> }}
             dataSource={data.filter((pokemon) =>
               pokemon.name.toLowerCase().includes(searchQuery.toLowerCase()),
             )}
@@ -134,7 +134,7 @@ export const PokemonListPage = () => {
         </ConfigProvider>
       ) : (
         !loading && (
-          <Empty styles={{ description: { color: '#ffffff' } }} description="An error occured" />
+          <Empty styles={{ description: { color: '#ffffff' } }} description="An error occurred" />
         )
       )}
     </div>

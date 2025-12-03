@@ -18,7 +18,7 @@ export const ViewPokemonDetailModal = ({ open, onClose, pokemonId }: PokemonDeta
 
   useEffect(() => {
     if (!loading && error !== undefined) {
-      message.error('An error occurred listing pokemon details'); // user friendly error messages, devs can console log to see real error
+      message.error('An error occurred listing pokémon details'); // user friendly error messages, devs can console log to see real error
     }
   }, [data, error, loading]);
 
@@ -66,14 +66,14 @@ export const ViewPokemonDetailModal = ({ open, onClose, pokemonId }: PokemonDeta
       {loading && (
         <div className={classes.loadingScreen}>
           <Spin size="large" />
-          <div>Fetching pokemon details...</div>
+          <div>Fetching pokémon details...</div>
         </div>
       )}
       {!loading && data ? (
         <div>
           <div className={classes.modalHeader}>{data?.name}</div>
           <div className={classes.spriteWrapper}>
-            <img className={classes.sprite} src={data?.sprite} alt="pokemon sprite" />
+            <img className={classes.sprite} src={data?.sprite} alt="pokémon sprite" />
           </div>
 
           <div className={classes.info}>
@@ -94,7 +94,7 @@ export const ViewPokemonDetailModal = ({ open, onClose, pokemonId }: PokemonDeta
       ) : (
         !loading && (
           <div className={classes.noDataWrapper}>
-            <Empty description="No pokemon data found" />
+            <Empty description="No pokémon data found" />
           </div>
         )
       )}
