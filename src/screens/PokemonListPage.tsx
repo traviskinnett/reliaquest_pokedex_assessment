@@ -110,7 +110,6 @@ export const PokemonListPage = () => {
           </div>
 
           <Table
-            className={classes.table}
             // scroll={{ y: 400 }} opted to not use this as responsiveness is decreased since antd tables get buggy when both scroll.x and scroll.y are provided.
             size="small"
             columns={columns}
@@ -150,7 +149,6 @@ const useStyles = tss.create(({ theme }) => ({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  table: { maxWidthP: 800 },
   loadingScreen: {
     display: 'flex',
     justifyContent: 'center',
