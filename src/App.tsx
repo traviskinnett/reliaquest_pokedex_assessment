@@ -19,7 +19,11 @@ const App = () => (
       <Routes>
         <Route path="/" element={<LayoutWrapper />}>
           <Route path="/" element={<HomePage />} />
-          <Route path="/list" element={<PokemonListPage />} />
+          <Route path="/list" element={<PokemonListPage />}>
+            <Route path="detail" element={<PokemonListPage />}>
+              <Route path=":pokemonId" element={<PokemonListPage />} />
+            </Route>
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>

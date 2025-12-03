@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Layout, Menu } from 'antd';
 import type { MenuProps } from 'antd';
 import { HomeFilled, UnorderedListOutlined } from '@ant-design/icons';
@@ -18,6 +18,11 @@ export const LayoutWrapper = () => {
   const [collapsed, setCollapsed] = useState(true);
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const content = document.querySelector('.ant-layout-content');
+    content?.scrollTo(0, 0);
+  }, [location.pathname]);
 
   return (
     <Layout className={classes.rootLayout}>

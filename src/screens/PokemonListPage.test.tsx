@@ -1,10 +1,16 @@
 import React from 'react';
-import { act, fireEvent, render } from 'src/test-utils';
+import { act, render } from 'src/test-utils';
 import { PokemonListPage } from './PokemonListPage';
 import { useNavigate } from 'react-router-dom';
 
 jest.mock('src/hooks/useGetPokemons', () => ({
-  useGetPokemons: jest.fn().mockReturnValue({ data: [{ id: '1', name: 'Bulbasaur' }] }),
+  useGetPokemons: jest.fn().mockReturnValue({
+    data: [
+      { id: '1', name: 'Bulbasaur' },
+      { id: '4', name: 'Charmander' },
+    ],
+  }),
+  useGetPokemonDetail: jest.fn().mockReturnValue({ data: [] }),
 }));
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
@@ -25,7 +31,21 @@ describe('PokemonListPage', () => {
       await user.click(getByText('Bulbasaur'));
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith(/* The route to Bulbasaur */);
+    expect(mockNavigate).toHaveBeenCalledWith('1');
   });
-  test.todo('typing in the search bar filters the results');
+  test('typing in the search bar filters the results', async () => {
+    const { getByText, queryByText, getByRole, user } = render(<PokemonListPage />);
+
+    expect(await getByText('Bulbasaur')).toBeInTheDocument();
+    expect(await getByText('Charmander')).toBeInTheDocument();
+
+    const searchbar = getByRole('textbox');
+    await act(async () => {
+      await user.click(searchbar);
+      await user.type(searchbar, 'C');
+    });
+
+    expect(await getByText('Charmander')).toBeInTheDocument();
+    expect(await queryByText('Bulbasaur')).not.toBeInTheDocument();
+  });
 });
