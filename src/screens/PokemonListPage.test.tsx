@@ -37,8 +37,8 @@ describe('PokemonListPage', () => {
   test('typing in the search bar filters the results', async () => {
     const { getByText, queryByText, getByRole, user } = render(<PokemonListPage />);
 
-    expect(await getByText('Bulbasaur')).toBeInTheDocument();
-    expect(await getByText('Charmander')).toBeInTheDocument();
+    expect(getByText('Bulbasaur')).toBeInTheDocument();
+    expect(getByText('Charmander')).toBeInTheDocument();
 
     const searchbar = getByRole('textbox');
     await act(async () => {
@@ -46,7 +46,7 @@ describe('PokemonListPage', () => {
       await user.type(searchbar, 'C');
     });
 
-    expect(await getByText('Charmander')).toBeInTheDocument();
-    expect(await queryByText('Bulbasaur')).not.toBeInTheDocument();
+    expect(getByText('Charmander')).toBeInTheDocument();
+    expect(queryByText('Bulbasaur')).not.toBeInTheDocument();
   });
 });
