@@ -15,6 +15,7 @@ jest.mock('src/hooks/useGetPokemons', () => ({
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useNavigate: jest.fn(),
+  useLocation: jest.fn().mockReturnValue({ pathname: '' }),
 }));
 
 describe('PokemonListPage', () => {
@@ -31,7 +32,7 @@ describe('PokemonListPage', () => {
       await user.click(getByText('Bulbasaur'));
     });
 
-    expect(mockNavigate).toHaveBeenCalledWith('1');
+    expect(mockNavigate).toHaveBeenCalledWith('detail/1');
   });
   test('typing in the search bar filters the results', async () => {
     const { getByText, queryByText, getByRole, user } = render(<PokemonListPage />);
