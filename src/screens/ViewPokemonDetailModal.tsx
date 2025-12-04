@@ -33,8 +33,11 @@ export const ViewPokemonDetailModal = ({ open, onClose, pokemonId }: PokemonDeta
     if (name === 'special-defense') {
       return 'Special defence';
     }
-    // eslint-disable-next-line no-unsafe-optional-chaining
-    return `${name.at(0)?.toUpperCase() + name.slice(1)}`;
+    const firstLetter = name.at(0);
+    if (firstLetter !== undefined) {
+      return `${firstLetter.toUpperCase() + name.slice(1)}`;
+    }
+    return name;
   };
 
   const formattedStats = useMemo(() => {
@@ -75,7 +78,6 @@ export const ViewPokemonDetailModal = ({ open, onClose, pokemonId }: PokemonDeta
           <div className={classes.spriteWrapper}>
             <img className={classes.sprite} src={data?.sprite} alt="pokémon sprite" />
           </div>
-
           <div className={classes.info}>
             <div>
               {formattedStats.map((stat) => (
